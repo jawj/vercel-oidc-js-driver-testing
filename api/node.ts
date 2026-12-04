@@ -22,7 +22,7 @@ process.on('SIGTERM', () => pool.end().catch(() => {}));
 // postgres.js
 
 import postgres from 'postgres';
-import { attachPostgresJsPool } from './_postgres_js';
+import { attachPostgresJsPool } from './_postgres_js.js';
 
 const sql = postgres(DATABASE_URL, {
   password: () => getIntegrationToken('neon'),
