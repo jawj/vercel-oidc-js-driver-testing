@@ -14,7 +14,7 @@ import { parseIntoClientConfig } from 'pg-connection-string';
 
 const pool = new Pool({
   ...parseIntoClientConfig(DATABASE_URL),
-  password: () => getIntegrationToken(NEON_STORE_ID),
+  password: () => getIntegrationToken('neon-staging'),
   idleTimeoutMillis: 5_000,
 });
 
@@ -28,7 +28,7 @@ import postgres from 'postgres';
 import { attachPostgresJsPool } from './_postgres_js.js';
 
 const sql = postgres(DATABASE_URL, {
-  password: () => getIntegrationToken(NEON_STORE_ID),
+  password: () => getIntegrationToken('neon-staging'),
   idle_timeout: 5,
 });
 
