@@ -51,6 +51,18 @@ export default {
         body = `postgres.js: it's now ${now.toISOString()}`;
         break;
       }
+      case '/api/serverless': {
+        body = `not yet implemented`;
+        break;
+      }
+      case '/api/drizzle': {
+        body = `not yet implemented`;
+        break;
+      }
+      case '/api/prisma': {
+        body = `not yet implemented`;
+        break;
+      }
       default:
         opts.status = 404;
     }
