@@ -40,7 +40,7 @@ export default {
     const opts = { status: 200, headers: { 'content-type': 'text/plain' } };
 
     const url = new URL(request.url);
-    const endpoint = url.pathname.replace(/^[/]api[/]node[/]/, '');
+    const endpoint = url.search.slice(1);
     switch (endpoint) {
       case 'pg': {
         const { rows: [{ now }] } = await pool.query('SELECT now()');
