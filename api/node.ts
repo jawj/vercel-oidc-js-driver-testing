@@ -69,7 +69,7 @@ export default {
       }
       default:
         opts.status = 404;
-        body = `${url.pathname} not found`;
+        body = `${url.pathname} was not found`;
     }
 
     return new Response(body, opts);
