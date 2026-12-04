@@ -4,9 +4,6 @@ import { attachDatabasePool } from '@vercel/functions';
 const DATABASE_URL = process.env.JSOIDC_DATABASE_URL;
 if (!DATABASE_URL) throw new Error('JSOIDC_DATABASE_URL is not set')
 
-const NEON_STORE_ID = process.env.NEON_STORE_ID;
-if (!NEON_STORE_ID) throw new Error('NEON_STORE_ID is not set')
-
 // pg
 
 import { Pool } from 'pg';
@@ -14,7 +11,7 @@ import { parseIntoClientConfig } from 'pg-connection-string';
 
 const pool = new Pool({
   ...parseIntoClientConfig(DATABASE_URL),
-  password: () => getIntegrationToken(NEON_STORE_ID),
+  password: () => getIntegrationToken('neon'),
   idleTimeoutMillis: 5_000,
 });
 
@@ -28,7 +25,7 @@ import postgres from 'postgres';
 import { attachPostgresJsPool } from './_postgres_js';
 
 const sql = postgres(DATABASE_URL, {
-  password: () => getIntegrationToken(NEON_STORE_ID),
+  password: () => getIntegrationToken('neon'),
   idle_timeout: 5,
 });
 
