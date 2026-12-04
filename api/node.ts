@@ -40,31 +40,33 @@ export default {
     const opts = { status: 200, headers: { 'content-type': 'text/plain' } };
 
     const url = new URL(request.url);
-    switch (url.pathname) {
-      case '/api/pg': {
+    const endpoint = url.pathname.replace(/^[/]api[/]node[/]/, '');
+    switch (endpoint) {
+      case 'pg': {
         const { rows: [{ now }] } = await pool.query('SELECT now()');
         body = `pg: it's now ${now.toISOString()}`;
         break;
       }
-      case '/api/postgres': {
+      case 'postgres': {
         const [{ now }] = await sql`SELECT now()`;
         body = `postgres.js: it's now ${now.toISOString()}`;
         break;
       }
-      case '/api/serverless': {
+      case 'serverless': {
         body = `not yet implemented`;
         break;
       }
-      case '/api/drizzle': {
+      case 'drizzle': {
         body = `not yet implemented`;
         break;
       }
-      case '/api/prisma': {
+      case 'prisma': {
         body = `not yet implemented`;
         break;
       }
       default:
         opts.status = 404;
+        body = `${url.pathname} not found`;
     }
 
     return new Response(body, opts);
