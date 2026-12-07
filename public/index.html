@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>OIDC testing</title>
+  <style>
+    body { font: 14px monospace; background: #445; color: #ddc; padding: 1ex 5ex; }
+  </style>
+</head>
+<body><script>
+  const endpoints = [
+    'node/pg',
+    'node/postgres',
+    'node/serverless-ws',
+    'node/drizzle',
+    'node/prisma7',
+    'node/prisma8',
+    'edge/serverless-http',
+    'edge/serverless-ws',
+  ];
+
+  const groupDiv = document.createElement('div');
+  const group = `-- ${new Date().toISOString()} --`;
+  groupDiv.appendChild(document.createTextNode(group));
+  document.body.appendChild(groupDiv);
+
+  endpoints.forEach(async (endpoint) => {
+    const div = document.createElement('div');
+    const url = `/api/${endpoint}`;
+    div.appendChild(document.createTextNode(`${url}: `));
+    document.body.appendChild(div);
+
+    try {
+      const response = await fetch(url);
+      const body = await response.text();
+      div.appendChild(document.createTextNode(body));
+
+    } catch (err) {
+      div.appendChild(document.createTextNode(err instanceof Error ? err.message : err));
+    }
+  });
+</script></body></html>

@@ -4,9 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "prisma7:generate": "prisma generate --config prisma7/prisma.config.ts",
-    "build": "pnpm prisma7:generate",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "prisma7:generate": "prisma generate --config prisma7/prisma.config.ts"
   },
   "keywords": [],
   "author": "",
