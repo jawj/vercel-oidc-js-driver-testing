@@ -1,18 +1,5 @@
 import { drizzle } from 'drizzle-orm/node-postgres';
-import { Pool } from 'pg';
-import { parseIntoClientConfig } from 'pg-connection-string';
-import { getIntegrationToken } from '@vercel/integrations';
-import { attachDatabasePool } from '@vercel/functions';
-
-const pool = new Pool({
-  ...parseIntoClientConfig(process.env.DATABASE_URL!),
-  password: () => getIntegrationToken('neon'),
-  idleTimeoutMillis: 5_000,
-});
-
-attachDatabasePool(pool);
-pool.on('error', (err) => console.error('Idle client error', err.message));
-process.on('SIGTERM', () => pool.end().catch((err) => console.error(err)));
+import { pool } from './pg.js';
 
 const db = drizzle(pool);
 

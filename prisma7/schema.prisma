@@ -1,0 +1,11 @@
+// Prisma 7: no models, just enough for `prisma generate` to emit a client
+// that can run raw queries through a driver adapter.
+
+generator client {
+  provider = "prisma-client"
+  output   = "./generated"
+}
+
+datasource db {
+  provider = "postgresql"
+}

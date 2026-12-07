@@ -1,6 +1,6 @@
 import postgres from 'postgres';
 import { getIntegrationToken } from '@vercel/integrations';
-import { attachPostgresJsPool } from './_postgres_attach.js';
+import { attachPostgresJsPool } from '../../lib/postgresjs-attach.js';
 
 const sql = postgres(process.env.DATABASE_URL!, {
   password: () => getIntegrationToken('neon-staging'),

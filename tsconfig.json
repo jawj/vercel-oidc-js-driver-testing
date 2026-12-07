@@ -1,6 +1,7 @@
 {
   "compilerOptions": {
     "types": ["node"],
-    "strict": true
+    "strict": true,
+    "skipLibCheck": true,
   }
 }

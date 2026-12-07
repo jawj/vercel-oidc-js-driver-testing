@@ -3,7 +3,7 @@ import { parseIntoClientConfig } from 'pg-connection-string';
 import { getIntegrationToken } from '@vercel/integrations';
 import { attachDatabasePool } from '@vercel/functions';
 
-const pool = new Pool({
+export const pool = new Pool({  // reused by drizzle and Prisma
   ...parseIntoClientConfig(process.env.DATABASE_URL!),
   password: () => getIntegrationToken('neon'),
   idleTimeoutMillis: 5_000,
