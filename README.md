@@ -1,19 +1,23 @@
 # Vercel OIDC connection examples for JS Postgres drivers
 
-A complete set of connection examples would need to handle the 26 combinations of:
+There are 28 possible combinations of:
 
-* 2 auth types: OIDC vs long-lived tokens
-* 5 supported JS drivers/ORMs (only 3 on Edge functions)
-* 3 Vercel function types
+* 3 Vercel function types: Node.js/Fluid, Node.js/non-Fluid, and Edge (details below)
+* 2 auth types: OIDC and long-lived tokens
+* 7 supported JS drivers/ORMs: @neondatabase/serverless (WebSockets), @neondatabase/serverless (http), pg, postgres.js, drizzle, Prisma 7, Prisma 8
 
-The 2 auth types are OIDC tokens vs long-lived passwords. This repo deals only with OIDC.
+This repo has 8 examples:
 
-The 5 drivers are @neondatabase/serverless, node-postgres, postgres.js, drizzle and Prisma.
+* Function types: Node.js/Fluid and Edge, but not Node.js/non-Fluid
+* Auth types: OIDC, but not long-lived tokens
+* Drivers/ORMs: all except @neondatabase/serverless (http) on Node.js/Fluid, @neondatabase/serverless (both transports) on Edge
 
-The 3 varieties of Vercel Functions are:
+postgres.js currently needs [additional support](lib/postgresjs-attach.ts).
 
 
-## Node.js, Fluid compute
+## Vercel function types
+
+### Node.js, Fluid compute
 
 The current default and 'blessed' path. Compute can stay alive between function invocations/requests.
 
@@ -34,7 +38,9 @@ The `@neondatabase/serverless` driver could be used here, but has no real advant
 * **Termination.** It's possible we should handle termination separately: something like `process.on('SIGTERM', () => { pool.end(); });`. Vercel [mentions this](https://vercel.com/changelog/vercel-functions-now-support-graceful-shutdown) as a use for the `SIGTERM` hook, but it's not included in Vercel's database examples above. We get up to 500ms after the SIGTERM signal to clean up. If sockets are guaranteed closed on termination (as [Malte says they are](https://vercel.com/blog/the-real-serverless-compute-to-database-connection-problem-solved)) then it should be OK to ignore this.
 
 
-## Node.js, non-Fluid
+### Node.js, non-Fluid
+
+**Examples not provided.**
 
 Older but still supported. Historically implemented on top of AWS Lambda.
 
@@ -45,7 +51,7 @@ Assume that `@neondatabase/serverless` WebSocket connections should be created a
 For both TCP and WebSockets, it's also possible to use a database pool, or one or more individual clients, that are created and torn down per-request. This is simple but inefficient. Either an ordinary driver or `@neondatabase/serverless` can be used. The serverless driver WebSocket implementation is optimized to connect faster than standard TCP drivers, but HTTP is likely the most efficient of all if only one or two queries will be run (and interactive transactions are not required).
 
 
-## Edge
+### Edge
 
 Limited and deprecated. Next.js 16.3 dropped `runtime = 'edge'` support. Historically implemented on top of Cloudflare Workers.
 
