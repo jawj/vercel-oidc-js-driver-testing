@@ -9,8 +9,5 @@ export default async function fetch(request: Request) {
     { password: () => getIntegrationToken('neon-staging') },
   );
   const [{ now }] = await sql`SELECT now()`;
-  return new Response(
-    JSON.stringify({ now }),
-    { headers: { 'Content-Type': 'application/json' } },
-  );
+  return Response.json({ now });
 };

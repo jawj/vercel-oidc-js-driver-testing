@@ -1,20 +1,20 @@
 # Vercel OIDC connection examples for JS Postgres drivers
 
-There are 28 possible combinations of:
+There are 28 usable combinations of:
 
 * 3 Vercel function types: Node.js/Fluid, Node.js/non-Fluid, and Edge (details below)
 * 2 auth types: OIDC and long-lived tokens
 * 7 supported JS drivers/ORMs: @neondatabase/serverless (WebSockets), @neondatabase/serverless (http), pg, postgres.js, drizzle, Prisma 7, Prisma 8
 
+(Not 42, because only the two @neondatabase/serverless transports work on Edge).
+
 This repo has 8 examples:
 
 * Function types: Node.js/Fluid and Edge, but not Node.js/non-Fluid
 * Auth types: OIDC, but not long-lived tokens
-* Drivers/ORMs: all except @neondatabase/serverless (http) on Node.js/Fluid, @neondatabase/serverless (both transports) on Edge
+* Drivers/ORMs: @neondatabase/serverless (both transports) on Edge, and all except @neondatabase/serverless (http) on Node.js/Fluid
 
 See [/api/node](/api/node) and [/api/edge](/api/edge).
-
-postgres.js currently needs [additional support](lib/postgresjs-attach.ts).
 
 
 ## Vercel function types
@@ -35,7 +35,7 @@ The `@neondatabase/serverless` driver could be used here, but has no real advant
 
   - Not all drivers are supported by `attachDatabasePool`. The call should throw on unsupported drivers. A fallback is to mimic its `waitUntil` logic manually, as long as a pool's `release` event is observable.
   
-  - A notable unsupported case is postgres.js, which historically did not have a simple pool `release` event. As of v4, it has tracing capabilities that allow us to shim one: see `api/_postgres_js.ts`.
+  - A notable unsupported case is postgres.js, which historically did not have a simple pool `release` event. As of v4, it has tracing capabilities that allow us to shim one: see [lib/postgresjs-attach.ts](lib/postgresjs-attach.ts).
 
 * **Termination.** It's possible we should handle termination separately: something like `process.on('SIGTERM', () => { pool.end(); });`. Vercel [mentions this](https://vercel.com/changelog/vercel-functions-now-support-graceful-shutdown) as a use for the `SIGTERM` hook, but it's not included in Vercel's database examples above. We get up to 500ms after the SIGTERM signal to clean up. If sockets are guaranteed closed on termination (as [Malte says they are](https://vercel.com/blog/the-real-serverless-compute-to-database-connection-problem-solved)) then it should be OK to ignore this.
 

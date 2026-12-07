@@ -9,10 +9,12 @@ export default async function fetch(request: Request) {
     ...parseIntoClientConfig(process.env.DATABASE_URL!),
     password: () => getIntegrationToken('neon-staging'),
   });
-  const { rows: [{ now }] } = await pool.query('SELECT now()');
-  waitUntil(pool.end());
-  return new Response(
-    JSON.stringify({ now }),
-    { headers: { 'Content-Type': 'application/json' } },
-  );
+  
+  try {
+    const { rows: [{ now }] } = await pool.query('SELECT now()');
+    return Response.json({ now });
+
+  } finally {
+    waitUntil(pool.end());
+  }
 };

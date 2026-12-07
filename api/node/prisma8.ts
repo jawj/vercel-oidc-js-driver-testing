@@ -17,9 +17,6 @@ const nowPlan = db.raw.sql`SELECT now()`
 export default {
   async fetch(request: Request) {
     const [{ now }] = await db.query(nowPlan);
-    return new Response(
-      JSON.stringify({ now }),
-      { headers: { 'Content-Type': 'application/json' } },
-    );
+    return Response.json({ now });
   },
 };

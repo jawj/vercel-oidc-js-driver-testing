@@ -1,8 +1,7 @@
 {
   "name": "vercel-oidc-js-driver-testing",
   "version": "0.1.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Testing OIDC auth for Neon on Vercel",
   "scripts": {
     "prisma7:generate": "prisma generate --config prisma7/prisma.config.ts"
   },

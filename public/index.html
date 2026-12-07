@@ -41,8 +41,8 @@
   function test(first) {
     clearTimeout(timeout);
     const period = parseInt(radios.value, 10);
-    if (first !== true && period === 0) return;
-    timeout = setTimeout(test, period * 1000);
+    if (period === 0 && first !== true) return;
+    if (period !== 0) timeout = setTimeout(test, period * 1000);
 
     const section = document.createElement('section');
     const group = `-- ${new Date().toISOString()} --`;
@@ -60,7 +60,7 @@
         const response = await fetch(url);
         const body = await response.text();
         const ms = Math.round(performance.now() - t0);
-        div.appendChild(document.createTextNode(`${ms}ms ${body}`));
+        div.appendChild(document.createTextNode(`${response.status} ${ms}ms ${body}`));
 
       } catch (err) {
         div.appendChild(document.createTextNode(err instanceof Error ? err.message : err));

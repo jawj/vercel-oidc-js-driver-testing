@@ -8,14 +8,11 @@ const sql = postgres(process.env.DATABASE_URL!, {
 });
 
 attachPostgresJsPool(sql);
-process.on('SIGTERM', () => sql.end().catch(() => {}));
+process.on('SIGTERM', () => sql.end().catch((err) => console.error(err)));
 
 export default {
   async fetch(request: Request) {
     const [{ now }] = await sql`SELECT now()`;
-    return new Response(
-      JSON.stringify({ now }),
-      { headers: { 'Content-Type': 'application/json' } },
-    );
+    return Response.json({ now });
   },
 };

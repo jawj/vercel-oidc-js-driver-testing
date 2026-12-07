@@ -15,9 +15,6 @@ process.on('SIGTERM', () => pool.end().catch((err) => console.error(err)));
 export default {
   async fetch(request: Request) {
     const { rows: [{ now }] } = await pool.query('SELECT now()');
-    return new Response(
-      JSON.stringify({ now }),
-      { headers: { 'Content-Type': 'application/json' } },
-    );
+    return Response.json({ now });
   },
 };
