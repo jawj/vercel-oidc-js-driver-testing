@@ -1,22 +1,14 @@
 {
   "name": "vercel-oidc-js-driver-testing",
-  "version": "1.0.0",
+  "version": "0.1.0",
   "description": "",
   "main": "index.js",
   "scripts": {
     "prisma7:generate": "prisma generate --config prisma7/prisma.config.ts"
   },
   "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "devEngines": {
-    "packageManager": {
-      "name": "pnpm",
-      "version": "12.25.1",
-      "onFail": "download"
-    }
-  },
-  "packageManager": "pnpm@12.25.1",
+  "author": "George MacKerron",
+  "license": "MIT",
   "type": "module",
   "dependencies": {
     "@neondatabase/serverless": "^1.2.2",
