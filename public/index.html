@@ -31,12 +31,13 @@
   const form = document.querySelector('form');
   const radios = form.elements['period'];
   const output = document.querySelector('#output');
+  let timeout;
 
   function test(first) {
+    clearTimeout(timeout);
     const period = parseInt(radios.value, 10);
     if (first !== true && period === 0) return;
-
-    setTimeout(test, period * 1000);
+    timeout = setTimeout(test, period * 1000);
 
     const section = document.createElement('section');
     const group = `-- ${new Date().toISOString()} --`;
