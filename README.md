@@ -12,6 +12,8 @@ This repo has 8 examples:
 * Auth types: OIDC, but not long-lived tokens
 * Drivers/ORMs: all except @neondatabase/serverless (http) on Node.js/Fluid, @neondatabase/serverless (both transports) on Edge
 
+See [/api/node](/api/node) and [/api/edge](/api/edge).
+
 postgres.js currently needs [additional support](lib/postgresjs-attach.ts).
 
 

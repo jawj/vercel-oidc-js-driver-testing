@@ -1,20 +1,23 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>OIDC testing</title>
+  <title>OIDC JS driver testing</title>
   <style>
     body { font: 14px monospace; background: #445; color: #ddc; padding: 1ex 5ex; }
     section { margin-top: 1ex; }
   </style>
 </head>
 <body>
-<form>
+<section><a href="https://github.com/jawj/vercel-oidc-js-driver-testing">Code on GitHub</a></section>
+
+<section><form>
   Fetch every:
   <label><input type="radio" name="period" value="0" checked="checked"> Off</label>
   <label><input type="radio" name="period" value="3"> 3s</label>
   <label><input type="radio" name="period" value="30"> 30s</label>
   <label><input type="radio" name="period" value="300"> 300s</label>
-</form>
+</form></section>
+
 <div id="output"></div>
 
 <script>
