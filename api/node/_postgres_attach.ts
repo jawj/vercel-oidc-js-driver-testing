@@ -4,6 +4,17 @@ import { EventEmitter } from 'node:events';
 import { attachDatabasePool } from '@vercel/functions';
 import type postgres from 'postgres';
 
+/**
+ * This file shims postgres.js to look like pg, then uses attachDatabasePool on
+ * the shim. There are two complications with postgres.js:
+ * 
+ * - (1) We have to use global diagnostics_channel events, not pool-specific
+ *   ones, and then identify the relevant pool by connection details.
+ * 
+ * - (2) We need to store the request context on which the 'release' event gets
+ *   emitted (like for pg), and this involves a little mapping dance.
+ */
+
 type Snapshot = <T>(fn: () => T) => T;
 
 const querySnapshots = new WeakMap<postgres.QueryTrace, Snapshot>();
@@ -62,11 +73,10 @@ function ensureSubscribed() {
   });
 }
 
-// faking a pg.Pool so attachDatabasePool does the heavy lifting
+// fake a pg.Pool so attachDatabasePool does the heavy lifting
 export function attachPostgresJsPool(sql: postgres.Sql) {
   const idleSeconds = sql.options.idle_timeout;
   if (!idleSeconds) console.warn('Pool has no idle_timeout set');
-
   if (!idleSeconds || poolShims.has(sql)) return;
 
   // duck-typed PgPool (no `.connect` so attachDatabasePool uses captureRequest()
