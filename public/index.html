@@ -4,9 +4,19 @@
   <title>OIDC testing</title>
   <style>
     body { font: 14px monospace; background: #445; color: #ddc; padding: 1ex 5ex; }
+    section { margin-top: 1ex; }
   </style>
 </head>
-<body><script>
+<body>
+<form>
+  <label><input type="radio" name="period" value="0" checked="checked"> Off</label>
+  <label><input type="radio" name="period" value="3"> 3s</label>
+  <label><input type="radio" name="period" value="30"> 30s</label>
+  <label><input type="radio" name="period" value="300"> 300s</label>
+</form>
+<div id="output"></div>
+
+<script>
   const endpoints = [
     'node/pg',
     'node/postgres',
@@ -18,24 +28,43 @@
     'edge/serverless-ws',
   ];
 
-  const groupDiv = document.createElement('div');
-  const group = `-- ${new Date().toISOString()} --`;
-  groupDiv.appendChild(document.createTextNode(group));
-  document.body.appendChild(groupDiv);
+  const form = document.querySelector('form');
+  const radios = form.elements['period'];
+  const output = document.querySelector('#output');
 
-  endpoints.forEach(async (endpoint) => {
-    const div = document.createElement('div');
-    const url = `/api/${endpoint}`;
-    div.appendChild(document.createTextNode(`${url}: `));
-    document.body.appendChild(div);
+  function test(first) {
+    const period = parseInt(radios.value, 10);
+    if (first !== true && period === 0) return;
 
-    try {
-      const response = await fetch(url);
-      const body = await response.text();
-      div.appendChild(document.createTextNode(body));
+    setTimeout(test, period * 1000);
 
-    } catch (err) {
-      div.appendChild(document.createTextNode(err instanceof Error ? err.message : err));
-    }
-  });
-</script></body></html>
+    const section = document.createElement('section');
+    const group = `-- ${new Date().toISOString()} --`;
+    section.appendChild(document.createTextNode(group));
+    output.insertBefore(section, output.firstChild);
+
+    endpoints.forEach(async (endpoint) => {
+      const div = document.createElement('div');
+      const url = `/api/${endpoint}`;
+      div.appendChild(document.createTextNode(`${url}: `));
+      section.appendChild(div);
+
+      try {
+        const t0 = performance.now();
+        const response = await fetch(url);
+        const body = await response.text();
+        const ms = Math.round(performance.now() - t0);
+        div.appendChild(document.createTextNode(`${ms}ms ${body}`));
+
+      } catch (err) {
+        div.appendChild(document.createTextNode(err instanceof Error ? err.message : err));
+      }
+    });
+  }
+
+  test(true);
+  form.addEventListener('change', test);
+
+</script>
+</body>
+</html>
