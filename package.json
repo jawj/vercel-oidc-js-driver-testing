@@ -19,19 +19,19 @@
     "@prisma/orm-postgres": "8.0.0-rc.28",
     "@prisma/orm-target-postgres": "8.0.0-rc.28",
     "@prisma/orm-toolchain": "8.0.0-rc.28",
-    "@types/node": "^26.6.11",
-    "@types/pg": "^8.23.1",
-    "@vercel/functions": "^3.12.0",
-    "@vercel/integrations": "^0.1.6",
+    "@vercel/functions": "^3.12.1",
+    "@vercel/integrations": "^0.1.7",
     "drizzle-orm": "^0.45.4",
     "pg": "^8.23.1",
     "pg-connection-string": "^2.14.1",
     "postgres": "^4.2.0"
   },
   "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/pg": "^8.23.1",
     "prisma": "^7.10.1",
     "temporal-polyfill": "^1.0.9",
     "typescript": "^7.0.2",
-    "vercel": "^68.2.0"
+    "vercel": "^68.5.0"
   }
 }

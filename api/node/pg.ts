@@ -5,7 +5,7 @@ import { attachDatabasePool } from '@vercel/functions';
 
 export const pool = new Pool({  // reused by drizzle and Prisma
   ...parseIntoClientConfig(process.env.DATABASE_URL!),
-  password: () => getIntegrationToken('neon'),
+  password: () => getIntegrationToken('neon-staging'),
   idleTimeoutMillis: 5_000,
 });
 

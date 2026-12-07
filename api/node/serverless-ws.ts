@@ -4,7 +4,7 @@ import { attachDatabasePool } from '@vercel/functions';
 
 const pool = new Pool({
   ...parseIntoClientConfig(process.env.DATABASE_URL!),
-  password: () => getIntegrationToken('neon'),
+  password: () => getIntegrationToken('neon-staging'),
   idleTimeoutMillis: 5_000,
 });
 
